@@ -477,6 +477,8 @@
   .english-nav > .english-nav-language { margin: 0; }
   .english-nav-socials { position: static; grid-column: 1 / -1; justify-self: end; gap: .35rem; margin: 0 0 .25rem; }
   .english-nav-socials a { min-width: 40px; min-height: 40px; }
+  .english-nav-socials svg.social-icon-linkedin,
+  .english-nav-socials svg.social-icon-youtube { width: 15px; height: 15px; fill: currentColor; }
   .english-about-menu { grid-column: 1 / -1; border: 0; }
   .english-about-dropdown { position: static; min-width: 0; padding: .35rem; border: 1px solid var(--english-line); background: var(--english-paper); box-shadow: 0 8px 20px rgb(34 41 34 / 8%); }
   .english-about-dropdown a { min-height: 44px; padding: .7rem .8rem; }
