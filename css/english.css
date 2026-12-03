@@ -51,6 +51,15 @@ html, body, body * {
   }
 }
 
+/* Use BiauKai for Traditional Chinese passages in the English edition. */
+.english-shell :lang(zh),
+.english-shell :lang(zh-Hans),
+.english-shell :lang(zh-Hant),
+.english-shell :lang(zh-HK),
+.english-shell :lang(zh-TW) {
+  font-family: "BiauKai", "BiauKaiHK", "BiauKaiTC", "DFKai-SB", "標楷體", "Adobe Kaiti Std", "KaiTi", "STKaiti", serif !important;
+}
+
 .english-shell *,
 .english-shell *::before,
 .english-shell *::after {
