@@ -4,6 +4,10 @@ const isDesktop = window.matchMedia("(min-width: 701px)").matches;
 
 document.documentElement.classList.add("has-js");
 
+navigation?.querySelectorAll(":scope > *").forEach((item, index) => {
+  item.style.setProperty("--nav-delay", `${120 + index * 80}ms`);
+});
+
 menuToggle?.addEventListener("click", () => {
   const isOpen = menuToggle.getAttribute("aria-expanded") === "true";
   menuToggle.setAttribute("aria-expanded", String(!isOpen));
