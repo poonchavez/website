@@ -130,8 +130,6 @@
 .english-nav-socials { position: absolute; top: -2.7rem; right: 0; display: flex; align-items: center; gap: .45rem; }
 .english-nav-socials a { display: grid; width: 32px; height: 32px; place-items: center; color: var(--english-muted); transition: color .2s ease, background-color .2s ease; }
 .english-nav-socials svg { display: block; width: 15px; height: 15px; fill: currentColor; }
-.english-nav-socials svg.social-icon-linkedin { width: 21px; height: 21px; fill: #0a66c2; }
-.english-nav-socials svg.social-icon-youtube { width: 18px; height: 18px; fill: #ff0033; }
 .english-nav-socials a::after { display: none !important; }
 .english-nav-socials a:hover,
 .english-nav-socials a:focus-visible { color: var(--english-accent) !important; background: var(--english-accent-soft); }
@@ -477,8 +475,6 @@
   .english-nav > .english-nav-language { margin: 0; }
   .english-nav-socials { position: static; grid-column: 1 / -1; justify-self: end; gap: .35rem; margin: 0 0 .25rem; }
   .english-nav-socials a { min-width: 40px; min-height: 40px; }
-  .english-nav-socials svg.social-icon-linkedin,
-  .english-nav-socials svg.social-icon-youtube { width: 15px; height: 15px; fill: currentColor; }
   .english-about-menu { grid-column: 1 / -1; border: 0; }
   .english-about-dropdown { position: static; min-width: 0; padding: .35rem; border: 1px solid var(--english-line); background: var(--english-paper); box-shadow: 0 8px 20px rgb(34 41 34 / 8%); }
   .english-about-dropdown a { min-height: 44px; padding: .7rem .8rem; }
