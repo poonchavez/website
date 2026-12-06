@@ -65,8 +65,6 @@
     <loc>https://www.chavezpoon.com/portfolio/corpus-christi-procession-london/</loc>
     <lastmod>2026-06-07T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>https://www.chavezpoon.com/articles/</loc>
-  </url><url>
     <loc>https://www.chavezpoon.com/biography/</loc>
   </url><url>
     <loc>https://www.chavezpoon.com/contact/</loc>
@@ -74,5 +72,7 @@
     <loc>https://www.chavezpoon.com/resume/</loc>
   </url><url>
     <loc>https://www.chavezpoon.com/gallery/</loc>
+  </url><url>
+    <loc>https://www.chavezpoon.com/articles/</loc>
   </url>
 </urlset>
