@@ -47,6 +47,49 @@
 	</tbody>
 </table>
 </article>
+    <section class="contact-form-section" aria-labelledby="contact-form-title">
+  <div class="contact-form-heading" data-contact-copy>
+    <p class="contact-form-eyebrow" data-en="Get in touch" data-zh="直接聯絡">Get in touch</p>
+    <h2 id="contact-form-title" data-en="Send a message" data-zh="傳送訊息">Send a message</h2>
+    <p data-en="Use the form below for general enquiries. I usually reply within two calendar days; replies may take longer during holidays." data-zh="請填寫以下表格。一般聯絡我會在兩個日曆日內回覆；假期期間可能需要較長時間。">Use the form below for general enquiries. I usually reply within two calendar days; replies may take longer during holidays.</p>
+  </div>
+
+  <form class="contact-form-card" data-contact-form action="https://formsubmit.co/poonlhchavez@gmail.com" method="POST">
+    <input type="hidden" name="_subject" value="Website enquiry / 網站查詢">
+    <input type="hidden" name="_template" value="table">
+    <div class="contact-form-honeypot" aria-hidden="true">
+      <label for="contact-website">Leave this field empty</label>
+      <input id="contact-website" name="_honey" tabindex="-1" autocomplete="off">
+    </div>
+
+    <div class="contact-form-fields">
+      <label for="contact-name"><span data-en="Name" data-zh="姓名">Name</span><span aria-hidden="true">*</span>
+        <input id="contact-name" name="name" type="text" autocomplete="name" required maxlength="120" placeholder="Your name" data-placeholder-en="Your name" data-placeholder-zh="你的姓名">
+      </label>
+      <label for="contact-email"><span data-en="Email address" data-zh="電郵地址">Email address</span><span aria-hidden="true">*</span>
+        <input id="contact-email" name="email" type="email" autocomplete="email" required maxlength="254" placeholder="you@example.com">
+      </label>
+      <label class="contact-form-full" for="contact-subject"><span data-en="Subject" data-zh="主題">Subject</span><span aria-hidden="true">*</span>
+        <input id="contact-subject" name="subject" type="text" required maxlength="180" placeholder="What would you like to discuss?" data-placeholder-en="What would you like to discuss?" data-placeholder-zh="你想談談甚麼？">
+      </label>
+      <label class="contact-form-full" for="contact-message"><span data-en="Message" data-zh="訊息">Message</span><span aria-hidden="true">*</span>
+        <textarea id="contact-message" name="message" rows="7" required maxlength="10000" placeholder="Write your message here…" data-placeholder-en="Write your message here…" data-placeholder-zh="請在此輸入訊息……"></textarea>
+      </label>
+    </div>
+
+    <div class="contact-form-footer">
+      <p class="contact-form-privacy" data-en="Your message will be sent to me through FormSubmit so I can reply. Please do not include sensitive information." data-zh="提交後，訊息會經 FormSubmit 傳送給我以便回覆。請勿在此表格輸入敏感資料。">Your message will be sent to me through FormSubmit so I can reply. Please do not include sensitive information.</p>
+      <button class="contact-form-submit" type="submit">
+        <span data-en="Send message" data-zh="傳送訊息">Send message</span>
+        <span aria-hidden="true">↗</span>
+      </button>
+    </div>
+    <p class="contact-form-status" data-form-status role="status" aria-live="polite"></p>
+  </form>
+</section>
+<style>{{ readFile "contact-form/form.css" | safeCSS }}</style>
+<script>{{ readFile "contact-form/form.js" | safeJS }}</script>
+
   
 </main>
 </div><footer class="english-footer"><span>© 2026 Chavez Poon. All rights reserved.</span><span lang="la">Ex umbris et imaginibus in veritatem.</span></footer>
