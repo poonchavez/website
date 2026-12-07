@@ -5,7 +5,7 @@ document.querySelectorAll("[data-gallery-carousel]").forEach((carousel) => {
   const thumbnailRail = carousel.querySelector("[data-gallery-thumbnails]");
   const thumbnails = Array.from(carousel.querySelectorAll("[data-gallery-thumbnail]"));
 
-  if (slides.length < 2 || !previous || !next || !thumbnailRail || thumbnails.length !== slides.length) return;
+  if (slides.length < 2 || !previous || !next) return;
 
   let activeIndex = 0;
 
@@ -23,17 +23,26 @@ document.querySelectorAll("[data-gallery-carousel]").forEach((carousel) => {
     });
 
     const activeThumbnail = thumbnails[activeIndex];
-    const left = activeThumbnail.offsetLeft - (thumbnailRail.clientWidth - activeThumbnail.clientWidth) / 2;
-    thumbnailRail.scrollTo({
-      left,
-      behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
-    });
+    if (activeThumbnail && thumbnailRail) {
+      const left = activeThumbnail.offsetLeft - (thumbnailRail.clientWidth - activeThumbnail.clientWidth) / 2;
+      if (typeof thumbnailRail.scrollTo === "function") {
+        thumbnailRail.scrollTo({
+          left,
+          behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
+        });
+      } else {
+        thumbnailRail.scrollLeft = left;
+      }
+    }
   };
 
   previous.addEventListener("click", () => showSlide(activeIndex - 1));
   next.addEventListener("click", () => showSlide(activeIndex + 1));
   thumbnails.forEach((thumbnail) => {
-    thumbnail.addEventListener("click", () => showSlide(Number(thumbnail.dataset.galleryThumbnail)));
+    thumbnail.addEventListener("click", () => {
+      const index = Number.parseInt(thumbnail.dataset.galleryThumbnail, 10);
+      if (Number.isInteger(index) && index >= 0 && index < slides.length) showSlide(index);
+    });
   });
   showSlide(activeIndex);
 });
