@@ -63,3 +63,23 @@ body::before{position:fixed;z-index:-1;inset:-20%;background:radial-gradient(ell
 @media(max-width:520px){.gallery-carousel-slides{min-height:clamp(220px,58svh,460px)}.gallery-carousel-slide img{height:clamp(220px,58svh,460px)}.gallery-carousel-controls{grid-template-columns:1fr 1fr;grid-template-areas:"previous next" "thumbnails thumbnails";gap:.8rem .6rem}.gallery-carousel-arrow{width:44px;height:44px}.gallery-carousel-arrow[data-gallery-previous]{grid-area:previous;justify-self:end}.gallery-carousel-arrow[data-gallery-next]{grid-area:next;justify-self:start}.gallery-carousel-thumbnails{grid-area:thumbnails;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.55rem;overflow:visible;padding:0}.gallery-carousel-thumbnail{width:100%;min-width:0;aspect-ratio:4/3}}
 @media(max-width:700px){.page-heading{text-align:center}.media-gallery-page{width:calc(100% - 2rem)}.media-gallery-page .page-heading{margin-bottom:2rem;padding-bottom:1.5rem;border-bottom:1px solid var(--line)}.media-gallery-page .page-heading h1{margin:0;font-size:2rem;font-weight:500;letter-spacing:.06em;line-height:1.4}}
 @media(prefers-reduced-motion:reduce){.gallery-carousel-arrow{transition:none}}
+
+.home-content-layout{grid-template-areas:"copy portrait" "copy crest";row-gap:1.5rem}
+.home-content-layout>.prose{grid-area:copy}
+.home-profile-visuals{grid-area:portrait}
+.home-coat-of-arms{grid-area:crest}
+@media(max-width:700px){
+  .contact-page .prose table{display:block;width:100%;margin:1.2rem 0 1.5rem;border-spacing:0;table-layout:auto}
+  .contact-page .prose thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
+  .contact-page .prose tbody{display:block}
+  .contact-page .prose tr{display:grid;grid-template-columns:minmax(0,1fr);gap:.75rem}
+  .contact-page .prose td{display:block;width:auto;padding:1rem}
+  .contact-page .prose td::before{display:block;margin-bottom:.6rem;color:var(--accent);font-size:1rem;font-weight:600;letter-spacing:.04em}
+  html[lang="zh-HK"] .contact-page .prose td:first-child::before{content:"香港"}
+  html[lang="zh-HK"] .contact-page .prose td:last-child::before{content:"英國"}
+}
+@media(max-width:700px){
+  .home-content-layout{grid-template-columns:minmax(0,1fr);grid-template-areas:"portrait" "copy" "crest";row-gap:24px}
+  .home-profile-visuals{width:min(100%,360px);margin:0 auto}
+  .home-coat-of-arms{margin-top:0}
+}

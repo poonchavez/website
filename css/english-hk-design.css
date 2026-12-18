@@ -543,3 +543,60 @@
   .english-home .english-intro > div:first-child,
   .english-home .english-intro-note { animation: none; }
 }
+
+.english-content .home-content-layout {
+  grid-template-areas: "copy portrait" "copy crest";
+  row-gap: 1.5rem;
+}
+.english-content .home-content-layout > .prose { grid-area: copy; }
+.english-content .home-profile-visuals { grid-area: portrait; }
+.english-content .home-coat-of-arms { grid-area: crest; }
+
+@media (max-width: 700px) {
+  .contact-page .prose table {
+    display: block;
+    width: 100%;
+    margin: 1.2rem 0 1.5rem;
+    border-spacing: 0;
+    table-layout: auto;
+  }
+  .contact-page .prose thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+  }
+  .contact-page .prose tbody { display: block; }
+  .contact-page .prose tr {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: .75rem;
+  }
+  .contact-page .prose td {
+    display: block;
+    width: auto;
+    padding: 1rem;
+  }
+  .contact-page .prose td::before {
+    display: block;
+    margin-bottom: .6rem;
+    color: var(--english-accent);
+    font-size: 1rem;
+    font-weight: 600;
+    letter-spacing: .04em;
+  }
+  html[lang="en-GB"] .contact-page .prose td:first-child::before { content: "Hong Kong"; }
+  html[lang="en-GB"] .contact-page .prose td:last-child::before { content: "United Kingdom"; }
+}
+
+@media (max-width: 700px) {
+  .english-content .home-content-layout {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "portrait" "copy" "crest";
+    row-gap: 24px;
+  }
+  .english-content .home-profile-visuals { width: min(100%, 360px); margin: 0 auto; }
+  .english-content .home-coat-of-arms { margin-top: 0; }
+}
