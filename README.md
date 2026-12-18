@@ -2,16 +2,13 @@
 
 This is the source repository for Chavez Poon's bilingual personal website, built with Hugo. It contains biography, writing, portfolio, and gallery content in English and Hong Kong Traditional Chinese. The English site is configured at the repository root, and the Traditional Chinese edition is in `zh-hk/`.
 
-The live website is hosted on [Cloudflare Pages](https://www.chavezpoon.com/). [GitLab](https://gitlab.com/chavezpoon/chavezpoon.com) hosts the source code only; GitLab Pages is not used for the live site. The [GitHub repository](https://github.com/poonchavez/website) mirrors the generated static site and this README, not the Hugo source. Building the project puts both language editions in `out/` (with Chinese pages in `out/zh-hk/`); the combined deployment command publishes that output to Cloudflare Pages and syncs it and this README to the GitHub mirror.
+The live website is hosted on [Cloudflare Pages](https://www.chavezpoon.com/). The [GitHub repository](https://github.com/poonchavez/website) mirrors the generated static site and this README, not the Hugo source. Building the project puts both language editions in `out/` (with Chinese pages in `out/zh-hk/`); the combined deployment command publishes that output to Cloudflare Pages and syncs it and this README to the GitHub mirror.
 
 ## Deployment buttons
 
 [![GitHub Pages settings](https://img.shields.io/badge/GitHub%20Pages-Open%20settings-24292f?logo=github)](https://github.com/poonchavez/website/settings/pages)
-[![GitLab Pages](https://img.shields.io/badge/GitLab%20Pages-Open%20project-fc6d26?logo=gitlab)](https://gitlab.com/chavezpoon/chavezpoon.com/-/pages)
-[![Deploy to Netlify](https://www.netlify.com/img/deploy/button.svg)](https://app.netlify.com/start/deploy?repository=https%3A%2F%2Fgitlab.com%2Fchavezpoon%2Fchavezpoon.com)
-[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgitlab.com%2Fchavezpoon%2Fchavezpoon.com)
 
-The GitHub Pages button opens Pages settings for the built-file mirror repository. The GitLab Pages button opens optional hosting settings; it does not represent the live site, which is hosted on Cloudflare Pages. Netlify and Vercel buttons start their GitLab import flows; each provider may create a repository copy when setting up deployment.
+The GitHub Pages button opens optional Pages settings for the built-file mirror. Cloudflare Pages remains the live host.
 
 ## Requirements
 
@@ -37,42 +34,16 @@ The deployable static site is `out/`. English pages are at its root and the Chin
 
 ## Choose a hosting platform
 
-Each option below builds the same English and Chinese sites from this source repository. The Hugo configuration uses `https://www.chavezpoon.com/` as its canonical base URL, and the templates use root-relative paths. For another host, attach a custom domain at the site root or update both Hugo configurations and templates for that host’s URL structure. GitLab project sites served under a repository subpath need particular care.
+Each option below can publish the same English and Chinese sites. The Hugo configuration uses `https://www.chavezpoon.com/` as its canonical base URL, and the templates use root-relative paths. For another host, attach a custom domain at the site root or update both Hugo configurations and templates for that host’s URL structure.
 
 ### GitHub Pages
 
 There are two ways to publish with GitHub Pages:
 
-1. **Build from source with GitHub Actions.** The existing `.github/workflows/deploy.yml` workflow builds both sites and deploys `out/` when `main` is pushed to a GitHub repository. In that repository, open **Settings → Pages** and set the source to **GitHub Actions**. This runs only for commits pushed to GitHub; this working copy’s source remote is GitLab.
+1. **Build from source with GitHub Actions.** If the Hugo source and `.github/workflows/deploy.yml` workflow are in a GitHub repository, the workflow builds both sites and deploys `out/` when `main` is pushed. In that repository, open **Settings → Pages** and set the source to **GitHub Actions**.
 2. **Publish the static mirror.** The Cloudflare deploy script also mirrors the finished `out/` files to [`poonchavez/website`](https://github.com/poonchavez/website). To use that repository as a GitHub Pages source, open its **Settings → Pages**, choose **Deploy from a branch**, then select `main` and `/(root)`. It contains the built files rather than the Hugo source.
 
 The workflow preserves `public/CNAME` in the build output for the `www.chavezpoon.com` custom domain. See Hugo’s [GitHub Pages guide](https://gohugo.io/host-and-deploy/deploy-to-github-pages/) and [GitHub Pages documentation](https://docs.github.com/en/pages).
-
-### GitLab Pages
-
-The source repository is on GitLab. Add a `.gitlab-ci.yml` file at its root to build and publish on each push to the default branch:
-
-```yaml
-image: hugomods/hugo:node-0.168.0
-
-stages:
-  - deploy
-
-deploy-site:
-  stage: deploy
-  script:
-    - npm ci
-    - npm run build
-  pages:
-    publish: out
-  artifacts:
-    paths:
-      - out
-  rules:
-    - if: '$CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH'
-```
-
-The image provides the pinned Hugo version and Node/npm needed by the build. Commit the file and push to the default branch; follow the pipeline under **Build → Pipelines** and the site under **Deploy → Pages**. See Hugo’s [GitLab Pages guide](https://gohugo.io/host-and-deploy/deploy-to-gitlab-pages/) and GitLab’s [Pages CI configuration](https://docs.gitlab.com/ci/yaml/#pages).
 
 ### Netlify
 
