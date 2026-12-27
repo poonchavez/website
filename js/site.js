@@ -34,6 +34,46 @@
     lightbox.addEventListener("close", () => { image.removeAttribute("src"); });
   }
 
+  const blogBody = document.querySelector(".blog-post-body");
+  if (blogBody) {
+    const images = [...blogBody.querySelectorAll("img")];
+    if (images.length) {
+      const imageLightbox = document.createElement("dialog");
+      imageLightbox.className = "blog-image-lightbox";
+      imageLightbox.setAttribute("aria-label", "Enlarged blog image");
+      imageLightbox.innerHTML = '<button class="blog-image-lightbox-close" type="button" aria-label="Close enlarged image">×</button><figure class="blog-image-lightbox-figure"><img class="blog-image-lightbox-image" alt=""><figcaption class="blog-image-lightbox-caption"></figcaption></figure>';
+      blogBody.append(imageLightbox);
+
+      const enlargedImage = imageLightbox.querySelector(".blog-image-lightbox-image");
+      const caption = imageLightbox.querySelector(".blog-image-lightbox-caption");
+      const closeButton = imageLightbox.querySelector(".blog-image-lightbox-close");
+
+      images.forEach(image => {
+        const trigger = document.createElement("button");
+        trigger.type = "button";
+        trigger.className = "blog-image-trigger";
+        trigger.setAttribute("aria-label", `Enlarge image${image.alt ? `: ${image.alt}` : ""}`);
+        image.before(trigger);
+        trigger.append(image);
+        trigger.addEventListener("click", () => {
+          enlargedImage.src = image.currentSrc || image.src;
+          enlargedImage.alt = image.alt;
+          caption.textContent = image.alt;
+          caption.hidden = !image.alt;
+          imageLightbox.showModal();
+        });
+      });
+
+      closeButton.addEventListener("click", () => imageLightbox.close());
+      imageLightbox.addEventListener("click", event => {
+        if (event.target === imageLightbox) imageLightbox.close();
+      });
+      imageLightbox.addEventListener("close", () => {
+        enlargedImage.removeAttribute("src");
+      });
+    }
+  }
+
   const portfolioFilters = [...document.querySelectorAll("[data-portfolio-filter]")];
   const projects = [...document.querySelectorAll(".markdown-project[data-categories]")];
   const portfolioStatus = document.querySelector("[data-portfolio-status]");
